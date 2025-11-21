@@ -50,3 +50,10 @@ struct AIComponentsApp: App {
         }
     }
 }
+
+class CustomMessageResolver: MessageTypeResolving {
+    
+    func hasCustomAttachment(message: ChatMessage) -> Bool {
+        message.extraData["ai_generated"] == true
+    }
+}
